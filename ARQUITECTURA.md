@@ -319,15 +319,11 @@ Supuestos detallados: [costos/00-supuestos.md](./costos/00-supuestos.md). Estima
 ## 13. 📊 AWS Well-Architected Review
 
 ```mermaid
-%%{init: {"radar": {"axisScale": 5}} }%%
-radar
-    title Well-Architected Scorecard
-    "Operational Excellence" : 4
-    "Security" : 4
-    "Reliability" : 5
-    "Performance Efficiency" : 4
-    "Cost Optimization" : 4
-    "Sustainability" : 3
+xychart-beta
+    title "AWS Well-Architected — Scorecard (madurez 0-5)"
+    x-axis ["Op. Excellence", "Security", "Reliability", "Performance", "Cost", "Sustainability"]
+    y-axis "Score" 0 --> 5
+    bar [4, 4, 5, 4, 4, 3]
 ```
 
 | Pilar | Score | Highlights |

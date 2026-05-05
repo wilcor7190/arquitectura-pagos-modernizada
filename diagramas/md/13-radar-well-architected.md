@@ -1,16 +1,14 @@
 # Diagrama 13 — Radar Well-Architected
 
 ```mermaid
-%%{init: {"radar": {"axisScale": 5}} }%%
-radar
-    title Well-Architected Scorecard - Plataforma Pagos Modernizada
-    "Operational Excellence" : 4
-    "Security" : 4
-    "Reliability" : 5
-    "Performance Efficiency" : 4
-    "Cost Optimization" : 4
-    "Sustainability" : 3
+xychart-beta
+    title "Well-Architected Scorecard — Plataforma Pagos Modernizada (0-5)"
+    x-axis ["Op. Excellence", "Security", "Reliability", "Performance", "Cost", "Sustainability"]
+    y-axis "Score" 0 --> 5
+    bar [4, 4, 5, 4, 4, 3]
 ```
+
+> **Nota sobre el render:** GitHub usa una versión de Mermaid que aún no soporta el tipo `radar`, por eso este scorecard se muestra como gráfico de barras (`xychart-beta`). En el archivo editable [`../drawio/13-radar-well-architected.drawio`](../drawio/13-radar-well-architected.drawio) está la versión radar tradicional para presentaciones.
 
 ## Detalle
 
