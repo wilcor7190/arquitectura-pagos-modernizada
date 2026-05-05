@@ -170,14 +170,193 @@ flowchart LR
   SCHED --> PG
 ```
 
-**Probarlo en 60 segundos:**
-```bash
+README detallado: [caso-practico/README.md](./caso-practico/README.md). Arquitectura del POC: [caso-practico/docs/architecture.md](./caso-practico/docs/architecture.md).
+
+---
+
+## 🚀 Cómo correr y validar el POC localmente
+
+Walkthrough end-to-end probado en Windows + Docker Desktop. Cubre arrancar, validar el API con Postman, inspeccionar los 3 stores (Postgres, Redis, Kafka) y detener.
+
+### Pre-requisitos
+
+- **Docker Desktop** instalado y corriendo (ícono de la ballena 🐳 estable en la barra de tareas).
+- (Opcional) **Postman** o **Node.js 18+** (para correr Newman desde CLI).
+
+### 1️⃣ Levantar el stack (4 contenedores)
+
+```powershell
 cd caso-practico
-docker compose up -d
-# http://localhost:8080/swagger-ui.html
+docker compose up -d --build
 ```
 
-README detallado: [caso-practico/README.md](./caso-practico/README.md). Arquitectura del POC: [caso-practico/docs/architecture.md](./caso-practico/docs/architecture.md).
+Tarda **~3-5 minutos la primera vez** (descarga imágenes + Maven build). Las siguientes ~30 segundos.
+
+Levanta 4 contenedores:
+
+| Contenedor | Puerto host | Para qué |
+|---|---|---|
+| `payments-service` | 8080 | Microservicio Spring Boot |
+| `payments-postgres` | 5432 | DB transaccional (`paymentsdb`, user `payments`) |
+| `payments-kafka` | 9092 | Broker KRaft (sin Zookeeper) |
+| `payments-redis` | 6379 | Cache de idempotencia |
+
+Verifica que los 4 estén `Up (healthy)`:
+
+```powershell
+docker compose ps
+```
+
+### 2️⃣ Verificar que el servicio responde
+
+Espera ~30 segundos a que Spring Boot inicialice (Flyway + Kafka producer + contexto Spring) y abre en el navegador:
+
+| URL | Qué muestra |
+|---|---|
+| http://localhost:8080/actuator/health | `{"status":"UP","groups":["liveness","readiness"]}` |
+| http://localhost:8080/swagger-ui.html | Swagger UI con los 3 endpoints documentados |
+| http://localhost:8080/v3/api-docs | OpenAPI 3 spec en JSON (lo consume Postman/Insomnia) |
+| http://localhost:8080/actuator/prometheus | Métricas Prometheus (~47 KB) |
+| http://localhost:8080/actuator/info | Build info + git commit |
+
+### 3️⃣ Endpoints del API
+
+| Método | Path | Descripción | Headers requeridos |
+|---|---|---|---|
+| `POST` | `/v1/transactions` | Crear transacción | `Content-Type: application/json` + `Idempotency-Key: <UUID>` |
+| `GET` | `/v1/transactions/{id}` | Consultar por UUID | — |
+| `GET` | `/v1/transactions?status=&from=&to=&page=&size=` | Listar con filtros (size 1-100) | — |
+
+**Ejemplo desde PowerShell** (usa Swagger UI si prefieres no escribir):
+
+```powershell
+$idem = [guid]::NewGuid().ToString()
+$body = @{
+  sourceAccountId      = "CO001122334455667788"
+  destinationAccountId = "CO009988776655443322"
+  amount               = 1500.50
+  currency             = "COP"
+} | ConvertTo-Json
+
+curl -Method POST http://localhost:8080/v1/transactions `
+  -Headers @{ "Idempotency-Key" = $idem; "Content-Type" = "application/json" } `
+  -Body $body
+```
+
+Validaciones del request:
+- `sourceAccountId` / `destinationAccountId`: regex `^[A-Z]{2}[0-9]{18}$` y deben ser distintas (regla de dominio → 422).
+- `amount`: 0.01 ≤ x ≤ 999,999,999.99, máximo 2 decimales.
+- `currency`: una de `USD`, `EUR`, `COP`, `MXN`, `ARS`, `PEN`, `BRL`, `CLP`.
+
+Errores devuelven **RFC 7807 Problem Details** (`application/problem+json`) con códigos: 400 (validación), 404 (no encontrada), 409 (idempotencia conflictiva), 422 (regla de dominio).
+
+### 4️⃣ Probar todos los casos con Postman (37 requests, 80 assertions)
+
+Colección lista para importar en `pruebas/postman/`:
+
+```powershell
+# Opción A — UI: importar los 2 archivos en Postman y "Run collection"
+#   pruebas/postman/payments-service.postman_collection.json
+#   pruebas/postman/payments-service.postman_environment.json
+
+# Opción B — CLI con Newman (sin abrir Postman):
+npx newman run pruebas/postman/payments-service.postman_collection.json `
+                -e pruebas/postman/payments-service.postman_environment.json
+```
+
+Cubre 8 carpetas:
+
+| # | Carpeta | Requests | Cubre |
+|---|---|---:|---|
+| 0 | Salud y Documentación | 4 | actuator, swagger, openapi, prometheus |
+| 1 | Crear — Happy Path (201) | 5 | 5 monedas + boundaries amount mínimo/máximo |
+| 2 | Validaciones (400) | 10 | Header faltante, account format, amount, currency |
+| 3 | Reglas de Dominio (422) | 1 | source = destination |
+| 4 | Idempotencia | 3 | mismo key+body=200 · mismo key+body distinto=409 |
+| 5 | Consultar por ID | 3 | 200, 404, 400 (UUID inválido) |
+| 6 | Listar con filtros | 6 | status, fechas, paginación, size>100 |
+| 7 | **Demo Flow encadenado** | 5 | secuencia ideal para sustentación en vivo |
+
+Detalle: [pruebas/README.md](./pruebas/README.md). Newman headless: [pruebas/newman/ejecutar.md](./pruebas/newman/ejecutar.md).
+
+### 5️⃣ Verificar los 3 stores en vivo (Postgres + Redis + Kafka)
+
+Después de crear transacciones (manualmente o con Postman), inspecciona cada store para ver los datos reales que el servicio movió.
+
+#### 🐘 Postgres — tabla `transactions` + tabla `transaction_outbox`
+
+```powershell
+# Últimas 5 transacciones creadas
+docker exec -it payments-postgres psql -U payments -d paymentsdb -c "SELECT id, amount, currency, status, created_at FROM transactions ORDER BY created_at DESC LIMIT 5;"
+
+# Estado del Outbox transaccional (todos deben estar PUBLISHED con attempts=0)
+docker exec -it payments-postgres psql -U payments -d paymentsdb -c "SELECT id, aggregate_id, event_type, status, attempts, published_at FROM transaction_outbox ORDER BY created_at DESC LIMIT 5;"
+```
+
+Lo que prueba: el patrón **Outbox transaccional** funciona — `transactions` y `transaction_outbox` se escriben atómicamente en la misma transacción de DB; el scheduler outbox marca `PUBLISHED` después de empujar el evento a Kafka (latencia típica ~500ms-1s).
+
+Para entrar al cliente psql interactivo: `docker exec -it payments-postgres psql -U payments -d paymentsdb` (salir con `\q`).
+
+#### 🔴 Redis — keys de idempotencia
+
+```powershell
+# Listar todos los keys de idempotencia
+docker exec -it payments-redis redis-cli KEYS "idempotency:*"
+
+# Ver el contenido de un key (reemplaza <KEY> por uno de la lista)
+docker exec -it payments-redis redis-cli GET "idempotency:<KEY>"
+
+# Ver el TTL restante del key (segundos)
+docker exec -it payments-redis redis-cli TTL "idempotency:<KEY>"
+```
+
+Lo que prueba: cada `Idempotency-Key` se guarda con un valor JSON `{"transactionId":"...","bodyHash":"<sha256>"}`. Cuando llega un POST repetido, el servicio compara el `bodyHash` recalculado: igual → 200 OK con `transactionId`; diferente → 409 Conflict. TTL configurado a 24h (`IDEMPOTENCY_TTL_HOURS=24`).
+
+Para entrar al cliente interactivo: `docker exec -it payments-redis redis-cli` (salir con `exit`).
+
+#### 🟣 Kafka — eventos publicados en el topic
+
+```powershell
+# Listar los topics del broker
+docker exec -it payments-kafka kafka-topics --bootstrap-server localhost:9092 --list
+
+# Leer los últimos 5 eventos publicados (con timestamp y partition key)
+docker exec -it payments-kafka kafka-console-consumer --bootstrap-server localhost:9092 --topic payments.transaction.created --from-beginning --max-messages 5 --property print.timestamp=true --property print.key=true
+```
+
+Lo que prueba: el topic `payments.transaction.created` recibe los eventos del Outbox publisher. Cada evento incluye `eventId` único, `aggregateId` (= `transactionId`, **es el partition key** → ordering preservado por agregado), `eventVersion` (`"1.0"` para schema evolution), payload completo (`amount`, `currency`, `sourceAccountId`, `destinationAccountId`, `status`, `createdAt`).
+
+### 6️⃣ Detener el proyecto
+
+```powershell
+# Detener manteniendo datos (puedes volver a `up` y todo sigue ahí)
+docker compose down
+
+# Detener y borrar volúmenes (Postgres/Redis/Kafka arrancan en blanco la próxima vez)
+docker compose down -v
+
+# Solo reiniciar el microservicio (postgres/kafka/redis siguen corriendo)
+docker compose restart payments-service
+```
+
+### 7️⃣ Logs y troubleshooting
+
+```powershell
+docker compose logs -f payments-service              # logs en vivo del servicio
+docker compose logs -f                               # logs combinados de los 4
+docker compose logs payments-service --tail 100      # últimas 100 líneas
+docker compose ps                                    # estado actual de los 4
+```
+
+Errores comunes:
+
+| Síntoma | Causa probable | Fix |
+|---|---|---|
+| Puerto 8080 ocupado | Otro proceso usando el puerto (Tomcat, IntelliJ) | Cierra el otro proceso o cambia el mapping en `docker-compose.yml` (línea `"8080:8080"` → `"8081:8080"`) |
+| Kafka `unhealthy` en primer arranque | KRaft inicial > 30s start_period | Espera 60s más, o `docker compose down -v && docker compose up -d` |
+| `actuator/health` da `DOWN` | Spring Boot aún inicializando | Espera 30s adicionales, mira `docker compose logs payments-service` |
+| Producer Kafka da `Connection to localhost:9092 could not be established` | `KAFKA_BOOTSTRAP_SERVERS` mal configurado | Debe ser `kafka:29092` (listener interno), no `kafka:9092` |
+| Postman colección falla en `/v3/api-docs` | `springdoc.api-docs.path` sobreescrito | Debe ser `/v3/api-docs` (estándar OpenAPI 3) en `application.yml` |
 
 ---
 
