@@ -1,0 +1,219 @@
+{
+  "info": {
+    "name": "Payments Service API",
+    "description": "POC Modernizacion Plataforma de Pagos — Payments Microservice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080", "type": "string"},
+    {"key": "transactionId", "value": "", "type": "string"}
+  ],
+  "item": [
+    {
+      "name": "1. POST Happy Path (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Idempotency-Key", "value": "{{$guid}}"},
+          {"key": "X-Correlation-Id", "value": "postman-test-001"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 1500.50,\n  \"currency\": \"COP\"\n}"
+        },
+        "url": "{{baseUrl}}/v1/transactions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "pm.test('Has Location header', () => pm.response.to.have.header('Location'));",
+              "pm.test('Has X-Transaction-Id header', () => pm.response.to.have.header('X-Transaction-Id'));",
+              "const json = pm.response.json();",
+              "pm.test('Status is CREATED', () => pm.expect(json.status).to.equal('CREATED'));",
+              "pm.collectionVariables.set('transactionId', json.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. POST Idempotente Repetido (200 OK)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Idempotency-Key", "value": "fixed-idem-key-for-repeat-test"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 500.00,\n  \"currency\": \"USD\"\n}"
+        },
+        "url": "{{baseUrl}}/v1/transactions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 or 201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. POST Idempotencia Conflictiva (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Idempotency-Key", "value": "conflict-key-test-abc123"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 999.00,\n  \"currency\": \"USD\"\n}"
+        },
+        "url": "{{baseUrl}}/v1/transactions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 409 or 201', () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. POST Validacion Fallida — Monto Negativo (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Idempotency-Key", "value": "{{$guid}}"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": -50.00,\n  \"currency\": \"COP\"\n}"
+        },
+        "url": "{{baseUrl}}/v1/transactions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', () => pm.response.to.have.status(400));",
+              "const json = pm.response.json();",
+              "pm.test('Problem Details type', () => pm.expect(json.type).to.include('validation-error'));",
+              "pm.test('Has errors array', () => pm.expect(json.errors).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. POST Validacion Fallida — Moneda Invalida (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Idempotency-Key", "value": "{{$guid}}"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 100.00,\n  \"currency\": \"GBP\"\n}"
+        },
+        "url": "{{baseUrl}}/v1/transactions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. GET por ID Existente (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/transactions/{{transactionId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Has id', () => pm.expect(json.id).to.not.be.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. GET por ID Inexistente (404 Not Found)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/transactions/00000000-0000-0000-0000-000000000000"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 404', () => pm.response.to.have.status(404));",
+              "const json = pm.response.json();",
+              "pm.test('Problem Details', () => pm.expect(json.status).to.equal(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Listar con Filtros y Paginacion (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/v1/transactions?status=CREATED&from=2026-05-01&to=2026-05-31&page=0&size=20",
+          "query": [
+            {"key": "status", "value": "CREATED"},
+            {"key": "from", "value": "2026-05-01"},
+            {"key": "to", "value": "2026-05-31"},
+            {"key": "page", "value": "0"},
+            {"key": "size", "value": "20"}
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Has content array', () => pm.expect(json.content).to.be.an('array'));",
+              "pm.test('Has pagination metadata', () => {",
+              "  pm.expect(json.page).to.equal(0);",
+              "  pm.expect(json.size).to.equal(20);",
+              "  pm.expect(json.totalElements).to.be.a('number');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

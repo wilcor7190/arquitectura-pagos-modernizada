@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" modified="2026-05-04" agent="claude" version="22.0.0">
+  <diagram id="ctx" name="C4-Contexto">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cli" value="Cliente Final&#10;[Person]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="com" value="Comercio&#10;[Person]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="40" y="120" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="op" value="Operador Banco&#10;[Person]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="40" y="200" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="aud" value="Auditor&#10;[Person]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="40" y="280" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="sys" value="Plataforma de Pagos Cloud&#10;[Sistema bajo diseño]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1f6feb;strokeColor=#0b3a8a;fontColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="320" y="160" width="260" height="80" as="geometry"/></mxCell>
+        <mxCell id="leg" value="Core Bancario Legacy&#10;[Java + Oracle + OSB]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#444444;fontColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="700" y="40" width="200" height="60" as="geometry"/></mxCell>
+        <mxCell id="red" value="Redes de Pago&#10;[Visa, MC, ACH]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#444444;fontColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="700" y="120" width="200" height="60" as="geometry"/></mxCell>
+        <mxCell id="emi" value="Emisores Servicios Pub.&#10;[Convenios]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#444444;fontColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="700" y="200" width="200" height="60" as="geometry"/></mxCell>
+        <mxCell id="idp" value="IdP Corporativo&#10;[OIDC]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#444444;fontColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="700" y="280" width="200" height="60" as="geometry"/></mxCell>
+        <mxCell id="frx" value="Birós de Fraude&#10;[Score externo]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#444444;fontColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="700" y="360" width="200" height="60" as="geometry"/></mxCell>
+        <mxCell id="not" value="Proveedores Notificación&#10;[SMS/Push/Email]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#444444;fontColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="700" y="440" width="200" height="60" as="geometry"/></mxCell>
+        <mxCell id="e1" style="endArrow=classic;html=1;" edge="1" parent="1" source="cli" target="sys"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=classic;html=1;" edge="1" parent="1" source="com" target="sys"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=classic;html=1;" edge="1" parent="1" source="op" target="sys"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=classic;html=1;" edge="1" parent="1" source="aud" target="sys"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=classic;html=1;" edge="1" parent="1" source="sys" target="leg"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="endArrow=classic;html=1;" edge="1" parent="1" source="sys" target="red"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="endArrow=classic;html=1;" edge="1" parent="1" source="sys" target="emi"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="endArrow=classic;html=1;" edge="1" parent="1" source="sys" target="idp"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" style="endArrow=classic;html=1;" edge="1" parent="1" source="sys" target="frx"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="endArrow=classic;html=1;" edge="1" parent="1" source="sys" target="not"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

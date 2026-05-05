@@ -1,0 +1,23 @@
+<mxfile host="app.diagrams.net" modified="2026-05-04" agent="claude" version="22.0.0">
+  <diagram id="sf" name="Strangler-Fig">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="t" value="Roadmap Strangler Fig - 24 meses (% TPS migrado)" style="text;align=center;fontStyle=1;fontSize=16;" vertex="1" parent="1"><mxGeometry x="40" y="10" width="1500" height="30" as="geometry"/></mxCell>
+        <mxCell id="ax" value="" style="line;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="80" y="500" width="1440" height="1" as="geometry"/></mxCell>
+        <mxCell id="m6" value="M6" style="text;align=center;" vertex="1" parent="1"><mxGeometry x="200" y="510" width="60" height="20" as="geometry"/></mxCell>
+        <mxCell id="m12" value="M12" style="text;align=center;" vertex="1" parent="1"><mxGeometry x="500" y="510" width="60" height="20" as="geometry"/></mxCell>
+        <mxCell id="m15" value="M15" style="text;align=center;" vertex="1" parent="1"><mxGeometry x="700" y="510" width="60" height="20" as="geometry"/></mxCell>
+        <mxCell id="m18" value="M18" style="text;align=center;" vertex="1" parent="1"><mxGeometry x="900" y="510" width="60" height="20" as="geometry"/></mxCell>
+        <mxCell id="m21" value="M21" style="text;align=center;" vertex="1" parent="1"><mxGeometry x="1100" y="510" width="60" height="20" as="geometry"/></mxCell>
+        <mxCell id="m24" value="M24" style="text;align=center;" vertex="1" parent="1"><mxGeometry x="1300" y="510" width="60" height="20" as="geometry"/></mxCell>
+        <mxCell id="f" value="Fundaciones (Landing Zone + EKS + MSK + CI/CD)" style="rounded=1;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="100" y="80" width="320" height="40" as="geometry"/></mxCell>
+        <mxCell id="o1" value="Ola 1: Notifications, Catalog, BFF, Auth, ACL, CDC" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="320" y="160" width="320" height="40" as="geometry"/></mxCell>
+        <mxCell id="o2" value="Ola 2: Recaudos, Anti-Fraud, Customer360" style="rounded=1;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="540" y="240" width="380" height="40" as="geometry"/></mxCell>
+        <mxCell id="o3" value="Ola 3: Payments P2P/P2B, Ledger, Settlement, Reconciliation" style="rounded=1;fillColor=#f8cecc;" vertex="1" parent="1"><mxGeometry x="780" y="320" width="540" height="40" as="geometry"/></mxCell>
+        <mxCell id="dc" value="Decommission OSB + reducción monolito" style="rounded=1;fillColor=#cccccc;" vertex="1" parent="1"><mxGeometry x="1180" y="400" width="280" height="40" as="geometry"/></mxCell>
+        <mxCell id="p" value="% TPS migrado: 0% → 8% → 25% → 40% → 70% → 100%" style="text;align=center;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="100" y="560" width="1400" height="30" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,243 @@
+<mxfile host="app.diagrams.net" modified="2026-05-04" agent="claude" version="22.0.0">
+  <diagram id="dh" name="Despliegue-Alto-Nivel">
+    <mxGraphModel dx="2000" dy="1300" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Plataforma Pagos &amp; Recaudos — Despliegue AWS Multi-Region (Prod activo + DR Pilot Light)" style="text;html=1;fontSize=20;fontStyle=1;align=center;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="2120" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sub" value="us-east-1 (Producción) ←→ us-west-2 (DR) · RTO 30min / RPO 5min · Direct Connect 1Gbps + IPsec hacia Legacy On-Prem" style="text;html=1;fontSize=12;fontStyle=2;align=center;fontColor=#545B64;" vertex="1" parent="1">
+          <mxGeometry x="40" y="52" width="2120" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="users" value="Usuarios&#10;(Web · Móvil · B2B)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#FFFFFF;strokeColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.users;" vertex="1" parent="1">
+          <mxGeometry x="60" y="200" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="paynet" value="Redes de Pago&#10;(Visa · MC · ACH)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#FFFFFF;strokeColor=#232F3E;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.traditional_server;" vertex="1" parent="1">
+          <mxGeometry x="60" y="340" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rprod" value="AWS Region: us-east-1 — Producción (Active)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#00A4A6;dashed=1;verticalAlign=top;align=left;spacingLeft=40;fontSize=14;fontStyle=1;container=1;collapsible=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;fontColor=#00A4A6;" vertex="1" parent="1">
+          <mxGeometry x="180" y="100" width="1320" height="1180" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge_label" value="① Edge / Borde de Internet" style="text;html=1;fontSize=12;fontStyle=1;fontColor=#232F3E;align=left;" vertex="1" parent="rprod">
+          <mxGeometry x="40" y="55" width="300" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="r53" value="Route 53&#10;DNS + Failover" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.route_53;" vertex="1" parent="rprod">
+          <mxGeometry x="60" y="90" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="cf" value="CloudFront&#10;CDN + Edge cache" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;" vertex="1" parent="rprod">
+          <mxGeometry x="240" y="90" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="waf" value="WAF&#10;OWASP rules" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.waf;" vertex="1" parent="rprod">
+          <mxGeometry x="420" y="90" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="shield" value="Shield Adv&#10;DDoS L3-L7" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.shield;" vertex="1" parent="rprod">
+          <mxGeometry x="600" y="90" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="apigw" value="API Gateway&#10;OAuth2 + JWT" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;" vertex="1" parent="rprod">
+          <mxGeometry x="780" y="90" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="cog" value="Cognito&#10;IdP + MFA" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cognito;" vertex="1" parent="rprod">
+          <mxGeometry x="960" y="90" width="78" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="vpc" value="VPC 10.10.0.0/16  ·  3 AZ  ·  Multi-AZ HA" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#248814;dashed=0;verticalAlign=top;align=left;spacingLeft=40;fontSize=13;fontStyle=1;container=1;collapsible=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;fontColor=#248814;" vertex="1" parent="rprod">
+          <mxGeometry x="40" y="240" width="1240" height="500" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="alb" value="ALB&#10;HTTPS · TLS 1.3" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.application_load_balancer;" vertex="1" parent="vpc">
+          <mxGeometry x="40" y="60" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="eks" value="EKS Cluster&#10;Karpenter · IRSA · PSA" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_kubernetes_service;" vertex="1" parent="vpc">
+          <mxGeometry x="190" y="60" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="ecr" value="ECR&#10;Imágenes firmadas" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_container_registry;" vertex="1" parent="vpc">
+          <mxGeometry x="340" y="60" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="msk" value="MSK / Kafka&#10;3 brokers · Multi-AZ" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_streaming_for_apache_kafka;" vertex="1" parent="vpc">
+          <mxGeometry x="490" y="60" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="eb" value="EventBridge&#10;Bus + Schemas" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;" vertex="1" parent="vpc">
+          <mxGeometry x="640" y="60" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="sqs" value="SQS + DLQ&#10;Reintentos idempot." style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_queue_service;" vertex="1" parent="vpc">
+          <mxGeometry x="790" y="60" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="sns" value="SNS&#10;Pub/Sub" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_notification_service;" vertex="1" parent="vpc">
+          <mxGeometry x="940" y="60" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="lam" value="Lambda&#10;Glue/transformaciones" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="vpc">
+          <mxGeometry x="1090" y="60" width="78" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="data_label" value="Capa de Datos (Polyglot Persistence)" style="text;html=1;fontSize=11;fontStyle=1;fontColor=#232F3E;align=left;" vertex="1" parent="vpc">
+          <mxGeometry x="40" y="220" width="400" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="aur" value="Aurora PostgreSQL&#10;Multi-AZ Writer + 2 R" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.aurora;" vertex="1" parent="vpc">
+          <mxGeometry x="40" y="260" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="ddb" value="DynamoDB&#10;Idempotency · Sessions" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;" vertex="1" parent="vpc">
+          <mxGeometry x="200" y="260" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="cache" value="ElastiCache Redis&#10;Sessions · Hot data" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elasticache;" vertex="1" parent="vpc">
+          <mxGeometry x="360" y="260" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="os" value="OpenSearch&#10;Búsqueda + Audit logs" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.opensearch_service;" vertex="1" parent="vpc">
+          <mxGeometry x="520" y="260" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="S3&#10;Object store" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_storage_service;" vertex="1" parent="vpc">
+          <mxGeometry x="680" y="260" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3g" value="S3 Glacier DA&#10;7 años · WORM" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3_glacier;" vertex="1" parent="vpc">
+          <mxGeometry x="840" y="260" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="bed" value="Bedrock&#10;Claude · MCP · RAG" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" vertex="1" parent="vpc">
+          <mxGeometry x="1000" y="260" width="78" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sec_label" value="Seguridad transversal · KMS · Secrets · IAM · GuardDuty" style="text;html=1;fontSize=11;fontStyle=1;fontColor=#DD344C;align=left;" vertex="1" parent="vpc">
+          <mxGeometry x="40" y="390" width="400" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="kms" value="KMS&#10;CMK por servicio" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.key_management_service;" vertex="1" parent="vpc">
+          <mxGeometry x="40" y="420" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="sm" value="Secrets Manager" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;" vertex="1" parent="vpc">
+          <mxGeometry x="180" y="420" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="iam" value="IAM + IRSA" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;" vertex="1" parent="vpc">
+          <mxGeometry x="320" y="420" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="gd" value="GuardDuty" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.guardduty;" vertex="1" parent="vpc">
+          <mxGeometry x="460" y="420" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="sh" value="Security Hub" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.security_hub;" vertex="1" parent="vpc">
+          <mxGeometry x="600" y="420" width="60" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="ct" value="CloudTrail" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudtrail;" vertex="1" parent="vpc">
+          <mxGeometry x="740" y="420" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="obs_label" value="② Observabilidad" style="text;html=1;fontSize=12;fontStyle=1;fontColor=#232F3E;align=left;" vertex="1" parent="rprod">
+          <mxGeometry x="40" y="780" width="400" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="cw" value="CloudWatch&#10;Logs + Metrics" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" vertex="1" parent="rprod">
+          <mxGeometry x="60" y="810" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="xray" value="X-Ray&#10;Distributed tracing" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.x_ray;" vertex="1" parent="rprod">
+          <mxGeometry x="240" y="810" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="amp" value="AMP (Prometheus)&#10;Métricas SLO" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_service_for_prometheus;" vertex="1" parent="rprod">
+          <mxGeometry x="420" y="810" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="amg" value="AMG (Grafana)&#10;Dashboards SLO" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_grafana;" vertex="1" parent="rprod">
+          <mxGeometry x="600" y="810" width="78" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="net_label" value="③ Conectividad híbrida" style="text;html=1;fontSize=12;fontStyle=1;fontColor=#232F3E;align=left;" vertex="1" parent="rprod">
+          <mxGeometry x="40" y="950" width="400" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="tgw" value="Transit Gateway" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.transit_gateway;" vertex="1" parent="rprod">
+          <mxGeometry x="60" y="980" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="dx" value="Direct Connect&#10;1Gbps" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.direct_connect;" vertex="1" parent="rprod">
+          <mxGeometry x="240" y="980" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="vpn" value="Site-to-Site VPN&#10;(backup IPsec)" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.site_to_site_vpn;" vertex="1" parent="rprod">
+          <mxGeometry x="420" y="980" width="78" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rdr" value="AWS Region: us-west-2 — DR (Pilot Light)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#DD344C;dashed=1;verticalAlign=top;align=left;spacingLeft=40;fontSize=14;fontStyle=1;container=1;collapsible=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;fontColor=#DD344C;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="100" width="600" height="900" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="vpc_dr" value="VPC DR 10.20.0.0/16" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#248814;dashed=0;verticalAlign=top;align=left;spacingLeft=40;fontSize=12;fontStyle=1;container=1;collapsible=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;fontColor=#248814;" vertex="1" parent="rdr">
+          <mxGeometry x="40" y="60" width="520" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="eks_dr" value="EKS DR&#10;(min nodes)" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_kubernetes_service;" vertex="1" parent="vpc_dr">
+          <mxGeometry x="40" y="60" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="msk_dr" value="MSK DR&#10;MirrorMaker 2" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_streaming_for_apache_kafka;" vertex="1" parent="vpc_dr">
+          <mxGeometry x="200" y="60" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="alb_dr" value="ALB DR" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.application_load_balancer;" vertex="1" parent="vpc_dr">
+          <mxGeometry x="360" y="60" width="78" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="aur_dr" value="Aurora Global&#10;Secondary R/O" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.aurora;" vertex="1" parent="rdr">
+          <mxGeometry x="60" y="370" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="ddb_dr" value="DynamoDB&#10;Global Tables" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;" vertex="1" parent="rdr">
+          <mxGeometry x="220" y="370" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3_dr" value="S3 CRR&#10;Cross-Region Repl." style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_storage_service;" vertex="1" parent="rdr">
+          <mxGeometry x="380" y="370" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="r53_dr" value="Route 53 Health&#10;Failover automático" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.route_53;" vertex="1" parent="rdr">
+          <mxGeometry x="220" y="540" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="dr_note" value="Pilot Light:&#10;• Capacidad mínima encendida&#10;• Auto-scale al activar DR&#10;• RTO 30 min · RPO 5 min&#10;• Promote Aurora Global &lt; 1 min&#10;• DRP probado trimestralmente" style="text;html=1;fontSize=11;align=left;fillColor=#FFF4E6;strokeColor=#DD344C;rounded=1;spacing=8;" vertex="1" parent="rdr">
+          <mxGeometry x="60" y="700" width="480" height="170" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="onp" value="Legacy On-Prem (Datacenter actual)" style="rounded=1;fillColor=#F2F2F2;strokeColor=#666666;dashed=0;verticalAlign=top;align=left;spacingLeft=15;fontSize=13;fontStyle=1;fontColor=#232F3E;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="180" y="1320" width="1380" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="osb" value="Oracle Service Bus&#10;(SOAP/BPEL)" style="shape=mxgraph.cisco_safe.architecture.servers;fillColor=#0066CC;strokeColor=#ffffff;html=1;fontSize=11;fontColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;align=center;" vertex="1" parent="onp">
+          <mxGeometry x="60" y="60" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="oracle" value="Oracle 12c&#10;Core bancario" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#F8CECC;strokeColor=#B85450;fontSize=11;" vertex="1" parent="onp">
+          <mxGeometry x="220" y="60" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="deb" value="Debezium CDC&#10;(Oracle → Kafka)" style="rounded=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=11;" vertex="1" parent="onp">
+          <mxGeometry x="380" y="80" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="bpel" value="BPEL Orchestration" style="rounded=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=11;" vertex="1" parent="onp">
+          <mxGeometry x="580" y="80" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="onp_note" value="Decommission progresivo (Strangler Fig 24m)" style="text;html=1;fontSize=11;fontStyle=2;fontColor=#666666;align=left;" vertex="1" parent="onp">
+          <mxGeometry x="780" y="80" width="400" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="leg1" value="LEYENDA — Categorías AWS" style="text;html=1;fontSize=12;fontStyle=1;fontColor=#232F3E;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="1050" width="300" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_n" value="Networking" style="rounded=1;fillColor=#8C4FFF;fontColor=#FFFFFF;fontSize=10;" vertex="1" parent="1"><mxGeometry x="1600" y="1080" width="120" height="22" as="geometry"/></mxCell>
+        <mxCell id="leg_c" value="Compute" style="rounded=1;fillColor=#ED7100;fontColor=#FFFFFF;fontSize=10;" vertex="1" parent="1"><mxGeometry x="1600" y="1110" width="120" height="22" as="geometry"/></mxCell>
+        <mxCell id="leg_d" value="Database" style="rounded=1;fillColor=#C925D1;fontColor=#FFFFFF;fontSize=10;" vertex="1" parent="1"><mxGeometry x="1600" y="1140" width="120" height="22" as="geometry"/></mxCell>
+        <mxCell id="leg_s" value="Storage" style="rounded=1;fillColor=#7AA116;fontColor=#FFFFFF;fontSize=10;" vertex="1" parent="1"><mxGeometry x="1600" y="1170" width="120" height="22" as="geometry"/></mxCell>
+        <mxCell id="leg_sec" value="Security" style="rounded=1;fillColor=#DD344C;fontColor=#FFFFFF;fontSize=10;" vertex="1" parent="1"><mxGeometry x="1730" y="1080" width="120" height="22" as="geometry"/></mxCell>
+        <mxCell id="leg_int" value="App Integration / Mgmt" style="rounded=1;fillColor=#E7157B;fontColor=#FFFFFF;fontSize=10;" vertex="1" parent="1"><mxGeometry x="1730" y="1110" width="160" height="22" as="geometry"/></mxCell>
+        <mxCell id="leg_ai" value="AI / ML" style="rounded=1;fillColor=#01A88D;fontColor=#FFFFFF;fontSize=10;" vertex="1" parent="1"><mxGeometry x="1730" y="1140" width="120" height="22" as="geometry"/></mxCell>
+        <mxCell id="leg_arr" value="— sync (HTTP/gRPC)    ╌╌ async / replicación" style="text;html=1;fontSize=10;fontColor=#232F3E;align=left;" vertex="1" parent="1"><mxGeometry x="1600" y="1200" width="320" height="20" as="geometry"/></mxCell>
+
+        <mxCell id="e_us_r53" style="endArrow=classic;strokeColor=#232F3E;strokeWidth=2;" edge="1" parent="1" source="users" target="r53"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_pn" style="endArrow=classic;strokeColor=#232F3E;strokeWidth=2;dashed=0;" edge="1" parent="1" source="paynet" target="vpn"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1" style="endArrow=classic;strokeColor=#232F3E;" edge="1" parent="rprod" source="r53" target="cf"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=classic;strokeColor=#232F3E;" edge="1" parent="rprod" source="cf" target="waf"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=classic;strokeColor=#232F3E;" edge="1" parent="rprod" source="waf" target="apigw"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_apigw_alb" style="endArrow=classic;strokeColor=#232F3E;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="rprod" source="apigw" target="alb"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_alb_eks" style="endArrow=classic;strokeColor=#232F3E;" edge="1" parent="vpc" source="alb" target="eks"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_eks_msk" style="endArrow=classic;strokeColor=#E7157B;" edge="1" parent="vpc" source="eks" target="msk"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_eks_aur" style="endArrow=classic;strokeColor=#C925D1;" edge="1" parent="vpc" source="eks" target="aur"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_eks_ddb" style="endArrow=classic;strokeColor=#C925D1;" edge="1" parent="vpc" source="eks" target="ddb"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_eks_cache" style="endArrow=classic;strokeColor=#C925D1;" edge="1" parent="vpc" source="eks" target="cache"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_eks_bed" style="endArrow=classic;strokeColor=#01A88D;" edge="1" parent="vpc" source="eks" target="bed"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_s3_g" style="endArrow=classic;dashed=1;strokeColor=#7AA116;" edge="1" parent="vpc" source="s3" target="s3g"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e_aur_dr" style="endArrow=classic;dashed=1;strokeColor=#C925D1;strokeWidth=2;" edge="1" parent="1" source="aur" target="aur_dr"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1530" y="500"/></Array></mxGeometry></mxCell>
+        <mxCell id="e_msk_dr" style="endArrow=classic;dashed=1;strokeColor=#E7157B;strokeWidth=2;" edge="1" parent="1" source="msk" target="msk_dr"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_ddb_dr" style="endArrow=classic;dashed=1;strokeColor=#C925D1;strokeWidth=2;" edge="1" parent="1" source="ddb" target="ddb_dr"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_s3_dr" style="endArrow=classic;dashed=1;strokeColor=#7AA116;strokeWidth=2;" edge="1" parent="1" source="s3" target="s3_dr"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e_tgw_dx" style="endArrow=classic;strokeColor=#232F3E;" edge="1" parent="rprod" source="tgw" target="dx"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_dx_onp" style="endArrow=classic;strokeColor=#232F3E;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dx" target="osb"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_deb_msk" style="endArrow=classic;dashed=1;strokeColor=#E7157B;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="deb" target="msk"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

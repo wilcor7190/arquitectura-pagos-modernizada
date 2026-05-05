@@ -1,0 +1,17 @@
+<mxfile host="app.diagrams.net" modified="2026-05-04" agent="claude" version="22.0.0">
+  <diagram id="rd" name="Radar-WA">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="t" value="Well-Architected Scorecard (Radar simulado en tabla)" style="text;align=center;fontStyle=1;fontSize=16;" vertex="1" parent="1"><mxGeometry x="40" y="10" width="1080" height="30" as="geometry"/></mxCell>
+        <mxCell id="oe" value="Operational Excellence&#10;Score: 4 / 5" style="rounded=1;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="40" y="80" width="320" height="80" as="geometry"/></mxCell>
+        <mxCell id="se" value="Security&#10;Score: 4 / 5" style="rounded=1;fillColor=#f8cecc;" vertex="1" parent="1"><mxGeometry x="400" y="80" width="320" height="80" as="geometry"/></mxCell>
+        <mxCell id="re" value="Reliability&#10;Score: 5 / 5" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="760" y="80" width="320" height="80" as="geometry"/></mxCell>
+        <mxCell id="pe" value="Performance Efficiency&#10;Score: 4 / 5" style="rounded=1;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="40" y="200" width="320" height="80" as="geometry"/></mxCell>
+        <mxCell id="co" value="Cost Optimization&#10;Score: 4 / 5" style="rounded=1;fillColor=#e1d5e7;" vertex="1" parent="1"><mxGeometry x="400" y="200" width="320" height="80" as="geometry"/></mxCell>
+        <mxCell id="su" value="Sustainability&#10;Score: 3 / 5" style="rounded=1;fillColor=#ffe6cc;" vertex="1" parent="1"><mxGeometry x="760" y="200" width="320" height="80" as="geometry"/></mxCell>
+        <mxCell id="avg" value="Promedio: 4.0 / 5  |  Objetivo 12m: 4.5+" style="rounded=1;fillColor=#cce5ff;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="320" width="1040" height="50" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

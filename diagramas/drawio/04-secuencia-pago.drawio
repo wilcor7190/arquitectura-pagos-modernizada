@@ -1,0 +1,33 @@
+<mxfile host="app.diagrams.net" modified="2026-05-04" agent="claude" version="22.0.0">
+  <diagram id="seq" name="Secuencia-Pago">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="t" value="Secuencia Pago E2E (CU-01)" style="text;align=center;fontStyle=1;fontSize=16;" vertex="1" parent="1"><mxGeometry x="40" y="10" width="1500" height="30" as="geometry"/></mxCell>
+        <mxCell id="cli" value="Cliente" style="shape=umlActor;" vertex="1" parent="1"><mxGeometry x="40" y="60" width="40" height="80" as="geometry"/></mxCell>
+        <mxCell id="cf" value="CloudFront+WAF" style="rounded=1;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="160" y="80" width="140" height="40" as="geometry"/></mxCell>
+        <mxCell id="gw" value="API Gateway" style="rounded=1;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="320" y="80" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="bff" value="BFF Mobile" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="460" y="80" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="aut" value="Auth" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="600" y="80" width="100" height="40" as="geometry"/></mxCell>
+        <mxCell id="pay" value="Payments" style="rounded=1;fillColor=#f8cecc;" vertex="1" parent="1"><mxGeometry x="720" y="80" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="frd" value="Anti-Fraud" style="rounded=1;fillColor=#f8cecc;" vertex="1" parent="1"><mxGeometry x="860" y="80" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="acl" value="Accounts-ACL" style="rounded=1;fillColor=#f8cecc;" vertex="1" parent="1"><mxGeometry x="1000" y="80" width="140" height="40" as="geometry"/></mxCell>
+        <mxCell id="leg" value="Legacy OSB+Oracle" style="rounded=1;fillColor=#cccccc;" vertex="1" parent="1"><mxGeometry x="1160" y="80" width="160" height="40" as="geometry"/></mxCell>
+        <mxCell id="msk" value="MSK/Kafka" style="rounded=1;fillColor=#e1d5e7;" vertex="1" parent="1"><mxGeometry x="1340" y="80" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="ll" value="Lifeline" style="line;strokeColor=#999999;dashed=1;" vertex="1" parent="1"><mxGeometry x="60" y="140" width="1" height="700" as="geometry"/></mxCell>
+        <mxCell id="m1" value="POST /payments + Idempotency-Key + JWT" style="endArrow=classic;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="60" y="180" as="sourcePoint"/><mxPoint x="220" y="180" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m2" value="forward TLS1.3" style="endArrow=classic;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="220" y="220" as="sourcePoint"/><mxPoint x="380" y="220" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m3" value="validate JWT" style="endArrow=classic;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="380" y="260" as="sourcePoint"/><mxPoint x="650" y="260" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m4" value="route" style="endArrow=classic;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="380" y="300" as="sourcePoint"/><mxPoint x="520" y="300" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m5" value="POST /payments" style="endArrow=classic;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="520" y="340" as="sourcePoint"/><mxPoint x="780" y="340" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m6" value="score(transaction) gRPC" style="endArrow=classic;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="780" y="400" as="sourcePoint"/><mxPoint x="920" y="400" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m7" value="score=0.92 APPROVED" style="endArrow=classic;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="920" y="440" as="sourcePoint"/><mxPoint x="780" y="440" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m8" value="reserve funds" style="endArrow=classic;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="780" y="480" as="sourcePoint"/><mxPoint x="1070" y="480" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m9" value="SOAP reservaSaldo()" style="endArrow=classic;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1070" y="520" as="sourcePoint"/><mxPoint x="1240" y="520" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m10" value="OK" style="endArrow=classic;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1240" y="560" as="sourcePoint"/><mxPoint x="780" y="560" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m11" value="201 Created" style="endArrow=classic;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="780" y="600" as="sourcePoint"/><mxPoint x="60" y="600" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m12" value="payments.transaction.authorized" style="endArrow=classic;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="780" y="640" as="sourcePoint"/><mxPoint x="1400" y="640" as="targetPoint"/></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

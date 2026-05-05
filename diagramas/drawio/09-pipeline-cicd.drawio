@@ -1,0 +1,41 @@
+<mxfile host="app.diagrams.net" modified="2026-05-04" agent="claude" version="22.0.0">
+  <diagram id="ci" name="Pipeline-CICD">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="dev" value="Developer (git push)" style="rounded=1;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="20" y="40" width="180" height="40" as="geometry"/></mxCell>
+        <mxCell id="gl" value="GitLab Repo + MR" style="rounded=1;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="220" y="40" width="180" height="40" as="geometry"/></mxCell>
+        <mxCell id="ci" value="GitLab CI Pipeline" style="swimlane;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="20" y="120" width="780" height="280" as="geometry"/></mxCell>
+        <mxCell id="b1" value="Build + Unit Tests (cov>=80%)" style="rounded=1;fillColor=#fffac0;" vertex="1" parent="ci"><mxGeometry x="20" y="40" width="220" height="40" as="geometry"/></mxCell>
+        <mxCell id="b2" value="SAST (Sonar+Semgrep)" style="rounded=1;fillColor=#fffac0;" vertex="1" parent="ci"><mxGeometry x="260" y="40" width="220" height="40" as="geometry"/></mxCell>
+        <mxCell id="b3" value="SCA (Snyk+OWASP DC)" style="rounded=1;fillColor=#fffac0;" vertex="1" parent="ci"><mxGeometry x="500" y="40" width="220" height="40" as="geometry"/></mxCell>
+        <mxCell id="b4" value="Build Container multi-arch" style="rounded=1;fillColor=#fffac0;" vertex="1" parent="ci"><mxGeometry x="20" y="100" width="220" height="40" as="geometry"/></mxCell>
+        <mxCell id="b5" value="Trivy + ECR scan" style="rounded=1;fillColor=#fffac0;" vertex="1" parent="ci"><mxGeometry x="260" y="100" width="220" height="40" as="geometry"/></mxCell>
+        <mxCell id="b6" value="Cosign sign + KMS" style="rounded=1;fillColor=#fffac0;" vertex="1" parent="ci"><mxGeometry x="500" y="100" width="220" height="40" as="geometry"/></mxCell>
+        <mxCell id="b7" value="SBOM (Syft SPDX)" style="rounded=1;fillColor=#fffac0;" vertex="1" parent="ci"><mxGeometry x="20" y="160" width="220" height="40" as="geometry"/></mxCell>
+        <mxCell id="b8" value="Push to ECR" style="rounded=1;fillColor=#fffac0;" vertex="1" parent="ci"><mxGeometry x="260" y="160" width="220" height="40" as="geometry"/></mxCell>
+        <mxCell id="b9" value="Integration + Contract (Pact)" style="rounded=1;fillColor=#fffac0;" vertex="1" parent="ci"><mxGeometry x="500" y="160" width="220" height="40" as="geometry"/></mxCell>
+        <mxCell id="gp" value="GitOps repo PR (Helm values)" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="820" y="120" width="240" height="40" as="geometry"/></mxCell>
+        <mxCell id="argo" value="ArgoCD" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="820" y="180" width="240" height="40" as="geometry"/></mxCell>
+        <mxCell id="dev2" value="Dev EKS (auto-sync) → smoke" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="820" y="240" width="240" height="40" as="geometry"/></mxCell>
+        <mxCell id="qa" value="QA EKS → E2E + Perf" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="820" y="300" width="240" height="40" as="geometry"/></mxCell>
+        <mxCell id="ap1" value="Approval (tech lead)" style="rhombus;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="1100" y="180" width="200" height="60" as="geometry"/></mxCell>
+        <mxCell id="uat" value="UAT EKS → Business UAT" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="1100" y="260" width="240" height="40" as="geometry"/></mxCell>
+        <mxCell id="ap2" value="Approval segregado (release mgr)" style="rhombus;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="1100" y="320" width="240" height="60" as="geometry"/></mxCell>
+        <mxCell id="prod" value="Prod EKS - Argo Rollouts Canary 10/30/50/100" style="rounded=1;fillColor=#f8cecc;" vertex="1" parent="1"><mxGeometry x="1100" y="400" width="280" height="40" as="geometry"/></mxCell>
+        <mxCell id="rb" value="Auto-rollback si métricas RED fallan" style="rounded=1;fillColor=#f8cecc;" vertex="1" parent="1"><mxGeometry x="1100" y="460" width="280" height="40" as="geometry"/></mxCell>
+        <mxCell id="e1" style="endArrow=classic;" edge="1" parent="1" source="dev" target="gl"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=classic;" edge="1" parent="1" source="gl" target="ci"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=classic;" edge="1" parent="1" source="ci" target="gp"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=classic;" edge="1" parent="1" source="gp" target="argo"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=classic;" edge="1" parent="1" source="argo" target="dev2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="endArrow=classic;" edge="1" parent="1" source="dev2" target="qa"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="endArrow=classic;" edge="1" parent="1" source="qa" target="ap1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="endArrow=classic;" edge="1" parent="1" source="ap1" target="uat"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" style="endArrow=classic;" edge="1" parent="1" source="uat" target="ap2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="endArrow=classic;" edge="1" parent="1" source="ap2" target="prod"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="endArrow=classic;dashed=1;" edge="1" parent="1" source="prod" target="rb"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,166 @@
+<mxfile host="app.diagrams.net" modified="2026-05-04" agent="claude" version="22.0.0">
+  <diagram id="ob" name="Observabilidad">
+    <mxGraphModel dx="1900" dy="1100" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Arquitectura de Observabilidad — 3 Pilares (Logs · Métricas · Trazas) + Alerting basado en SLO Burn-Rate" style="text;html=1;fontSize=20;fontStyle=1;align=center;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1920" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sub" value="OpenTelemetry → AWS Managed Backends · Dashboards y alertas multi-burn-rate · Logs estructurados con correlation-id · Retención 7 años (S3 Glacier WORM)" style="text;html=1;fontSize=12;fontStyle=2;align=center;fontColor=#545B64;" vertex="1" parent="1">
+          <mxGeometry x="40" y="52" width="1920" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="hdr1" value="① INSTRUMENTACIÓN" style="text;html=1;fontSize=12;fontStyle=1;fontColor=#147EBA;align=center;" vertex="1" parent="1"><mxGeometry x="60" y="100" width="320" height="20" as="geometry"/></mxCell>
+        <mxCell id="hdr2" value="② RECOLECCIÓN (DaemonSets EKS)" style="text;html=1;fontSize=12;fontStyle=1;fontColor=#D79B00;align=center;" vertex="1" parent="1"><mxGeometry x="430" y="100" width="320" height="20" as="geometry"/></mxCell>
+        <mxCell id="hdr3" value="③ ALMACENAMIENTO (AWS Managed)" style="text;html=1;fontSize=12;fontStyle=1;fontColor=#00A4A6;align=center;" vertex="1" parent="1"><mxGeometry x="800" y="100" width="400" height="20" as="geometry"/></mxCell>
+        <mxCell id="hdr4" value="④ VISUALIZACIÓN" style="text;html=1;fontSize=12;fontStyle=1;fontColor=#147EBA;align=center;" vertex="1" parent="1"><mxGeometry x="1250" y="100" width="320" height="20" as="geometry"/></mxCell>
+        <mxCell id="hdr5" value="⑤ ALERTA &amp; RESPUESTA" style="text;html=1;fontSize=12;fontStyle=1;fontColor=#B85450;align=center;" vertex="1" parent="1"><mxGeometry x="1620" y="100" width="320" height="20" as="geometry"/></mxCell>
+
+        <mxCell id="apps" value="Microservicios EKS" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#ED7100;dashed=0;verticalAlign=top;align=left;spacingLeft=40;fontSize=12;fontStyle=1;container=1;collapsible=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_eks_cluster;fontColor=#ED7100;" vertex="1" parent="1">
+          <mxGeometry x="60" y="140" width="320" height="700" as="geometry"/>
+        </mxCell>
+        <mxCell id="ms1" value="payments&#10;OTel SDK auto-instr.&#10;structured JSON logs&#10;correlation-id" style="rounded=1;fillColor=#FCE4EC;strokeColor=#B85450;strokeWidth=2;fontSize=10;align=center;spacing=4;" vertex="1" parent="apps"><mxGeometry x="20" y="60" width="280" height="80" as="geometry"/></mxCell>
+        <mxCell id="ms2" value="recaudos&#10;OTel SDK · RED metrics" style="rounded=1;fillColor=#FCE4EC;strokeColor=#B85450;strokeWidth=2;fontSize=10;align=center;spacing=4;" vertex="1" parent="apps"><mxGeometry x="20" y="160" width="280" height="60" as="geometry"/></mxCell>
+        <mxCell id="ms3" value="anti-fraud&#10;Custom business metrics" style="rounded=1;fillColor=#FCE4EC;strokeColor=#B85450;strokeWidth=2;fontSize=10;align=center;spacing=4;" vertex="1" parent="apps"><mxGeometry x="20" y="240" width="280" height="60" as="geometry"/></mxCell>
+        <mxCell id="ms4" value="ledger · settlement&#10;reconciliation" style="rounded=1;fillColor=#FCE4EC;strokeColor=#B85450;strokeWidth=2;fontSize=10;align=center;spacing=4;" vertex="1" parent="apps"><mxGeometry x="20" y="320" width="280" height="60" as="geometry"/></mxCell>
+        <mxCell id="ms5" value="customer360 · catalog&#10;notifications · auth" style="rounded=1;fillColor=#FCE4EC;strokeColor=#B85450;strokeWidth=2;fontSize=10;align=center;spacing=4;" vertex="1" parent="apps"><mxGeometry x="20" y="400" width="280" height="60" as="geometry"/></mxCell>
+        <mxCell id="ms_note" value="Estándares por servicio:&#10;• OpenTelemetry SDK v1.x&#10;• Trace propagation W3C&#10;• Logs en JSON con MDC&#10;• Métricas RED + USE&#10;• 4 SLI mín por servicio" style="text;html=1;fontSize=10;align=left;fillColor=#FFF4E6;strokeColor=#D79B00;rounded=1;spacing=8;" vertex="1" parent="apps"><mxGeometry x="20" y="490" width="280" height="180" as="geometry"/></mxCell>
+
+        <mxCell id="ds" value="DaemonSets EKS — Recolección" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#D79B00;dashed=0;verticalAlign=top;align=left;spacingLeft=30;fontSize=12;fontStyle=1;container=1;collapsible=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_auto_scaling_group;fontColor=#D79B00;" vertex="1" parent="1">
+          <mxGeometry x="430" y="140" width="320" height="700" as="geometry"/>
+        </mxCell>
+        <mxCell id="fb" value="Fluent Bit&#10;(logs forwarder)" style="rounded=1;fillColor=#FFF2CC;strokeColor=#D79B00;strokeWidth=2;fontSize=11;align=center;" vertex="1" parent="ds"><mxGeometry x="20" y="60" width="280" height="60" as="geometry"/></mxCell>
+        <mxCell id="otc" value="OTel Collector&#10;(traces · metrics · logs)&#10;sampling tail-based 5%" style="rounded=1;fillColor=#FFF2CC;strokeColor=#D79B00;strokeWidth=2;fontSize=11;align=center;spacing=4;" vertex="1" parent="ds"><mxGeometry x="20" y="140" width="280" height="80" as="geometry"/></mxCell>
+        <mxCell id="cwa" value="CloudWatch Agent&#10;(node + EKS metrics)" style="rounded=1;fillColor=#FFF2CC;strokeColor=#D79B00;strokeWidth=2;fontSize=11;align=center;" vertex="1" parent="ds"><mxGeometry x="20" y="240" width="280" height="60" as="geometry"/></mxCell>
+        <mxCell id="adot" value="ADOT Operator&#10;(OTel auto-instr. injector)" style="rounded=1;fillColor=#FFF2CC;strokeColor=#D79B00;strokeWidth=2;fontSize=11;align=center;" vertex="1" parent="ds"><mxGeometry x="20" y="320" width="280" height="60" as="geometry"/></mxCell>
+        <mxCell id="ds_note" value="Ventajas DaemonSet:&#10;• Aislado por nodo&#10;• IRSA → IAM least-priv&#10;• Buffering local (resiliencia)&#10;• Compresión + batch antes&#10;  de salir del nodo&#10;• Resource limits estrictos&#10;  (no afecta cargas de pago)" style="text;html=1;fontSize=10;align=left;fillColor=#FFF4E6;strokeColor=#D79B00;rounded=1;spacing=8;" vertex="1" parent="ds"><mxGeometry x="20" y="410" width="280" height="240" as="geometry"/></mxCell>
+
+        <mxCell id="be" value="AWS Managed Backends — Storage &amp; Query" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#00A4A6;dashed=1;verticalAlign=top;align=left;spacingLeft=40;fontSize=12;fontStyle=1;container=1;collapsible=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;fontColor=#00A4A6;" vertex="1" parent="1">
+          <mxGeometry x="800" y="140" width="400" height="700" as="geometry"/>
+        </mxCell>
+        <mxCell id="xray" value="X-Ray&#10;Distributed Traces&#10;30d retention" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.x_ray;" vertex="1" parent="be">
+          <mxGeometry x="40" y="60" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="amp" value="AMP&#10;Managed Prometheus&#10;PromQL · 150d" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_service_for_prometheus;" vertex="1" parent="be">
+          <mxGeometry x="220" y="60" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="cwl" value="CloudWatch Logs&#10;Hot 30d&#10;Insights queries" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" vertex="1" parent="be">
+          <mxGeometry x="40" y="220" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="cwm" value="CloudWatch Metrics&#10;EKS · ALB · Aurora&#10;EventBridge" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" vertex="1" parent="be">
+          <mxGeometry x="220" y="220" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="ct" value="CloudTrail&#10;Audit · API events&#10;90d hot" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudtrail;" vertex="1" parent="be">
+          <mxGeometry x="40" y="380" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="os" value="OpenSearch&#10;Audit logs&#10;Búsqueda full-text" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.opensearch_service;" vertex="1" parent="be">
+          <mxGeometry x="220" y="380" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3l" value="S3 Glacier DA&#10;Cold storage 7 años&#10;Object Lock WORM" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3_glacier;" vertex="1" parent="be">
+          <mxGeometry x="130" y="540" width="78" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="vis" value="Dashboards &amp; Análisis" style="rounded=1;fillColor=none;strokeColor=#147EBA;dashed=1;fontSize=12;fontStyle=1;fontColor=#147EBA;verticalAlign=top;align=left;spacingLeft=15;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="140" width="320" height="700" as="geometry"/>
+        </mxCell>
+        <mxCell id="amg" value="AWS Managed Grafana&#10;Dashboards SLO&#10;Multi-data-source" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_grafana;" vertex="1" parent="vis">
+          <mxGeometry x="120" y="50" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="dash_n" value="Dashboards por audiencia" style="text;html=1;fontSize=11;fontStyle=1;align=left;fontColor=#232F3E;" vertex="1" parent="vis"><mxGeometry x="20" y="160" width="280" height="20" as="geometry"/></mxCell>
+        <mxCell id="dash_b" value="Negocio: TPS · GMV · Tasa éxito · Reversos · Fraude" style="rounded=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="vis"><mxGeometry x="20" y="190" width="280" height="40" as="geometry"/></mxCell>
+        <mxCell id="dash_o" value="Operaciones: SLO Burn · Latencia p99 · Error budget · Saturación pods" style="rounded=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="vis"><mxGeometry x="20" y="240" width="280" height="50" as="geometry"/></mxCell>
+        <mxCell id="dash_d" value="Desarrollo: Errores por servicio · Latencia por endpoint · Top traces" style="rounded=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="vis"><mxGeometry x="20" y="300" width="280" height="50" as="geometry"/></mxCell>
+        <mxCell id="dash_s" value="Seguridad: WAF blocks · GuardDuty · IAM AccessAnalyzer · Failed logins" style="rounded=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="vis"><mxGeometry x="20" y="360" width="280" height="50" as="geometry"/></mxCell>
+        <mxCell id="dash_c" value="Costos / FinOps: $ por servicio · $ por TPS · top spenders" style="rounded=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="vis"><mxGeometry x="20" y="420" width="280" height="40" as="geometry"/></mxCell>
+        <mxCell id="ath" value="Athena&#10;query S3 logs históricos" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.athena;" vertex="1" parent="vis">
+          <mxGeometry x="120" y="490" width="78" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="alert" value="Alerta &amp; Respuesta — Multi Burn-Rate" style="rounded=1;fillColor=none;strokeColor=#B85450;dashed=1;fontSize=12;fontStyle=1;fontColor=#B85450;verticalAlign=top;align=left;spacingLeft=15;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="140" width="320" height="700" as="geometry"/>
+        </mxCell>
+        <mxCell id="cwa2" value="CloudWatch Alarms&#10;SLO burn-rate (1h/6h)" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" vertex="1" parent="alert">
+          <mxGeometry x="120" y="50" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="am" value="Alertmanager&#10;Routing · Silencing · Grouping" style="rounded=1;fillColor=#FCE4EC;strokeColor=#B85450;strokeWidth=2;fontSize=11;align=center;" vertex="1" parent="alert"><mxGeometry x="20" y="170" width="280" height="60" as="geometry"/></mxCell>
+        <mxCell id="sns_a" value="SNS Topic&#10;ops-alerts (fan-out)" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_notification_service;" vertex="1" parent="alert">
+          <mxGeometry x="120" y="260" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="pd" value="PagerDuty&#10;On-call · escalation · runbooks" style="rounded=1;fillColor=#FCE4EC;strokeColor=#B85450;strokeWidth=2;fontSize=11;align=center;" vertex="1" parent="alert"><mxGeometry x="20" y="380" width="280" height="60" as="geometry"/></mxCell>
+        <mxCell id="sl" value="Slack #incidents&#10;notificación + threads" style="rounded=1;fillColor=#FCE4EC;strokeColor=#B85450;strokeWidth=2;fontSize=11;align=center;" vertex="1" parent="alert"><mxGeometry x="20" y="460" width="280" height="60" as="geometry"/></mxCell>
+        <mxCell id="lam_r" value="Lambda Auto-remediation&#10;rollback · cordon node · scale" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="alert">
+          <mxGeometry x="120" y="540" width="78" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="slo_panel" value="SLO objetivo (golden signals)" style="rounded=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;fontStyle=1;fontColor=#232F3E;verticalAlign=top;align=left;spacingLeft=15;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="900" width="1880" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="slo_t" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;" vertex="1" parent="slo_panel"><mxGeometry x="20" y="40" width="1840" height="180" as="geometry"/></mxCell>
+        <mxCell id="slo_h" value="Servicio" style="rounded=0;fillColor=#232F3E;strokeColor=#666666;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="slo_panel"><mxGeometry x="20" y="40" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="slo_h2" value="Disponibilidad (SLO)" style="rounded=0;fillColor=#232F3E;strokeColor=#666666;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="slo_panel"><mxGeometry x="240" y="40" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="slo_h3" value="Latencia p99" style="rounded=0;fillColor=#232F3E;strokeColor=#666666;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="slo_panel"><mxGeometry x="460" y="40" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="slo_h4" value="Tasa de error" style="rounded=0;fillColor=#232F3E;strokeColor=#666666;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="slo_panel"><mxGeometry x="680" y="40" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="slo_h5" value="Error budget mensual" style="rounded=0;fillColor=#232F3E;strokeColor=#666666;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="slo_panel"><mxGeometry x="900" y="40" width="240" height="30" as="geometry"/></mxCell>
+        <mxCell id="slo_h6" value="Burn-rate alert" style="rounded=0;fillColor=#232F3E;strokeColor=#666666;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="slo_panel"><mxGeometry x="1140" y="40" width="240" height="30" as="geometry"/></mxCell>
+        <mxCell id="slo_h7" value="Acción" style="rounded=0;fillColor=#232F3E;strokeColor=#666666;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="slo_panel"><mxGeometry x="1380" y="40" width="480" height="30" as="geometry"/></mxCell>
+
+        <mxCell id="r1c1" value="payments (crítico)" style="rounded=0;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="20" y="70" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r1c2" value="99.95%" style="rounded=0;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="240" y="70" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r1c3" value="≤ 300 ms" style="rounded=0;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="460" y="70" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r1c4" value="≤ 0.05%" style="rounded=0;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="680" y="70" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r1c5" value="21.6 min" style="rounded=0;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="900" y="70" width="240" height="30" as="geometry"/></mxCell>
+        <mxCell id="r1c6" value="14.4×/1h ó 6×/6h" style="rounded=0;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="1140" y="70" width="240" height="30" as="geometry"/></mxCell>
+        <mxCell id="r1c7" value="P1 PagerDuty + auto-rollback Argo Rollouts" style="rounded=0;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="1380" y="70" width="480" height="30" as="geometry"/></mxCell>
+
+        <mxCell id="r2c1" value="recaudos · settlement" style="rounded=0;fillColor=#FAFAFA;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="20" y="100" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r2c2" value="99.9%" style="rounded=0;fillColor=#FAFAFA;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="240" y="100" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r2c3" value="≤ 500 ms" style="rounded=0;fillColor=#FAFAFA;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="460" y="100" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r2c4" value="≤ 0.1%" style="rounded=0;fillColor=#FAFAFA;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="680" y="100" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r2c5" value="43.2 min" style="rounded=0;fillColor=#FAFAFA;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="900" y="100" width="240" height="30" as="geometry"/></mxCell>
+        <mxCell id="r2c6" value="14.4×/1h ó 3×/6h" style="rounded=0;fillColor=#FAFAFA;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="1140" y="100" width="240" height="30" as="geometry"/></mxCell>
+        <mxCell id="r2c7" value="P2 Slack + investigar antes de rollback" style="rounded=0;fillColor=#FAFAFA;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="1380" y="100" width="480" height="30" as="geometry"/></mxCell>
+
+        <mxCell id="r3c1" value="anti-fraud (síncrono)" style="rounded=0;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="20" y="130" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r3c2" value="99.9%" style="rounded=0;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="240" y="130" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r3c3" value="≤ 80 ms" style="rounded=0;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="460" y="130" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r3c4" value="≤ 0.1%" style="rounded=0;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="680" y="130" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r3c5" value="43.2 min" style="rounded=0;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="900" y="130" width="240" height="30" as="geometry"/></mxCell>
+        <mxCell id="r3c6" value="6×/1h" style="rounded=0;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="1140" y="130" width="240" height="30" as="geometry"/></mxCell>
+        <mxCell id="r3c7" value="Fail-open con score=neutro · alerta P2" style="rounded=0;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="1380" y="130" width="480" height="30" as="geometry"/></mxCell>
+
+        <mxCell id="r4c1" value="notifications · catalog" style="rounded=0;fillColor=#FAFAFA;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="20" y="160" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r4c2" value="99.5%" style="rounded=0;fillColor=#FAFAFA;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="240" y="160" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r4c3" value="≤ 800 ms" style="rounded=0;fillColor=#FAFAFA;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="460" y="160" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r4c4" value="≤ 0.5%" style="rounded=0;fillColor=#FAFAFA;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="680" y="160" width="220" height="30" as="geometry"/></mxCell>
+        <mxCell id="r4c5" value="3.6 h" style="rounded=0;fillColor=#FAFAFA;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="900" y="160" width="240" height="30" as="geometry"/></mxCell>
+        <mxCell id="r4c6" value="3×/1h" style="rounded=0;fillColor=#FAFAFA;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="1140" y="160" width="240" height="30" as="geometry"/></mxCell>
+        <mxCell id="r4c7" value="P3 ticket · revisar al día siguiente" style="rounded=0;fillColor=#FAFAFA;strokeColor=#666666;fontSize=11;" vertex="1" parent="slo_panel"><mxGeometry x="1380" y="160" width="480" height="30" as="geometry"/></mxCell>
+
+        <mxCell id="e_app_otc" style="endArrow=classic;strokeColor=#D79B00;strokeWidth=2;" edge="1" parent="1" source="apps" target="otc"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_app_fb" style="endArrow=classic;strokeColor=#D79B00;" edge="1" parent="1" source="ms5" target="fb"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_otc_xray" style="endArrow=classic;strokeColor=#8C4FFF;" edge="1" parent="1" source="otc" target="xray"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_otc_amp" style="endArrow=classic;strokeColor=#E7157B;" edge="1" parent="1" source="otc" target="amp"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_fb_cwl" style="endArrow=classic;strokeColor=#E7157B;" edge="1" parent="1" source="fb" target="cwl"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_cwa_cwm" style="endArrow=classic;strokeColor=#E7157B;" edge="1" parent="1" source="cwa" target="cwm"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_cwl_s3" style="endArrow=classic;dashed=1;strokeColor=#7AA116;" edge="1" parent="be" source="cwl" target="s3l"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_ct_s3" style="endArrow=classic;dashed=1;strokeColor=#7AA116;" edge="1" parent="be" source="ct" target="s3l"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_xray_amg" style="endArrow=classic;strokeColor=#147EBA;" edge="1" parent="1" source="xray" target="amg"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_amp_amg" style="endArrow=classic;strokeColor=#147EBA;" edge="1" parent="1" source="amp" target="amg"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_cwl_amg" style="endArrow=classic;strokeColor=#147EBA;" edge="1" parent="1" source="cwl" target="amg"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_cwm_amg" style="endArrow=classic;strokeColor=#147EBA;" edge="1" parent="1" source="cwm" target="amg"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_os_amg" style="endArrow=classic;strokeColor=#147EBA;" edge="1" parent="1" source="os" target="amg"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_s3_ath" style="endArrow=classic;dashed=1;strokeColor=#8C4FFF;" edge="1" parent="1" source="s3l" target="ath"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_amp_cwa2" style="endArrow=classic;strokeColor=#B85450;strokeWidth=2;" edge="1" parent="1" source="amp" target="cwa2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_cwm_cwa2" style="endArrow=classic;strokeColor=#B85450;" edge="1" parent="1" source="cwm" target="cwa2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_cwa2_am" style="endArrow=classic;strokeColor=#B85450;" edge="1" parent="alert" source="cwa2" target="am"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_am_sns" style="endArrow=classic;strokeColor=#B85450;" edge="1" parent="alert" source="am" target="sns_a"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_sns_pd" style="endArrow=classic;strokeColor=#B85450;" edge="1" parent="alert" source="sns_a" target="pd"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_sns_sl" style="endArrow=classic;strokeColor=#B85450;" edge="1" parent="alert" source="pd" target="sl"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_sns_lam" style="endArrow=classic;strokeColor=#ED7100;dashed=1;" edge="1" parent="alert" source="sns_a" target="lam_r"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

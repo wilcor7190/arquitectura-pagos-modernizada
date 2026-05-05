@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" modified="2026-05-04" agent="claude" version="22.0.0">
+  <diagram id="st" name="Estados-Transaction">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="ini" value="●" style="ellipse;fillColor=#000000;fontColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="40" y="200" width="30" height="30" as="geometry"/></mxCell>
+        <mxCell id="cre" value="CREATED" style="rounded=1;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="120" y="200" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="val" value="VALIDATED" style="rounded=1;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="280" y="200" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="rev" value="REVIEW" style="rounded=1;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="440" y="120" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="aut" value="AUTHORIZED" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="440" y="200" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="set" value="SETTLED" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="600" y="200" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="rej" value="REJECTED" style="rounded=1;fillColor=#f8cecc;" vertex="1" parent="1"><mxGeometry x="600" y="280" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="rvs" value="REVERSED" style="rounded=1;fillColor=#f8cecc;" vertex="1" parent="1"><mxGeometry x="600" y="360" width="120" height="40" as="geometry"/></mxCell>
+        <mxCell id="fin" value="◉" style="ellipse;fillColor=#000000;fontColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="780" y="280" width="30" height="30" as="geometry"/></mxCell>
+        <mxCell id="t1" value="POST" style="endArrow=classic;" edge="1" parent="1" source="ini" target="cre"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t2" value="validation OK" style="endArrow=classic;" edge="1" parent="1" source="cre" target="val"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t3" value="validation fail" style="endArrow=classic;" edge="1" parent="1" source="cre" target="rej"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t4" value="score>=0.8" style="endArrow=classic;" edge="1" parent="1" source="val" target="aut"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t5" value="0.5..0.8" style="endArrow=classic;" edge="1" parent="1" source="val" target="rev"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t6" value="score<0.5" style="endArrow=classic;" edge="1" parent="1" source="val" target="rej"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t7" value="approve" style="endArrow=classic;" edge="1" parent="1" source="rev" target="aut"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t8" value="reject" style="endArrow=classic;" edge="1" parent="1" source="rev" target="rej"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t9" value="settle OK" style="endArrow=classic;" edge="1" parent="1" source="aut" target="set"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t10" value="settle fail/timeout" style="endArrow=classic;" edge="1" parent="1" source="aut" target="rvs"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t11" style="endArrow=classic;" edge="1" parent="1" source="set" target="fin"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t12" style="endArrow=classic;" edge="1" parent="1" source="rej" target="fin"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t13" style="endArrow=classic;" edge="1" parent="1" source="rvs" target="fin"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

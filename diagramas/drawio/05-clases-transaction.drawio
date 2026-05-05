@@ -1,0 +1,28 @@
+<mxfile host="app.diagrams.net" modified="2026-05-04" agent="claude" version="22.0.0">
+  <diagram id="cls" name="Clases-Transaction">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="tx" value="&lt;b&gt;Transaction&lt;/b&gt;&#10;&lt;i&gt;AggregateRoot&lt;/i&gt;&#10;-id: UUID&#10;-idempotencyKey: String&#10;-type: TransactionType&#10;-source: Account&#10;-target: Account&#10;-amount: Money&#10;-status: TransactionStatus&#10;-fraudScore: BigDecimal&#10;-createdAt: Instant&#10;-updatedAt: Instant&#10;-version: int&#10;+create()&#10;+authorize()&#10;+reject()&#10;+settle()&#10;+reverse()" style="rounded=0;whiteSpace=wrap;html=1;align=left;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="280" height="280" as="geometry"/></mxCell>
+        <mxCell id="money" value="&lt;b&gt;Money&lt;/b&gt;&#10;&lt;i&gt;ValueObject&lt;/i&gt;&#10;-value: BigDecimal&#10;-currency: Currency&#10;+add()&#10;+subtract()" style="rounded=0;whiteSpace=wrap;html=1;align=left;" vertex="1" parent="1"><mxGeometry x="380" y="40" width="220" height="140" as="geometry"/></mxCell>
+        <mxCell id="acc" value="&lt;b&gt;Account&lt;/b&gt;&#10;&lt;i&gt;ValueObject&lt;/i&gt;&#10;-iban: String&#10;-holderName: String" style="rounded=0;whiteSpace=wrap;html=1;align=left;" vertex="1" parent="1"><mxGeometry x="380" y="200" width="220" height="100" as="geometry"/></mxCell>
+        <mxCell id="ttype" value="&lt;b&gt;TransactionType&lt;/b&gt;&#10;&lt;i&gt;Enum&lt;/i&gt;&#10;P2P&#10;P2B&#10;P2G" style="rounded=0;whiteSpace=wrap;html=1;align=left;" vertex="1" parent="1"><mxGeometry x="660" y="40" width="180" height="120" as="geometry"/></mxCell>
+        <mxCell id="tst" value="&lt;b&gt;TransactionStatus&lt;/b&gt;&#10;&lt;i&gt;Enum&lt;/i&gt;&#10;CREATED&#10;VALIDATED&#10;AUTHORIZED&#10;SETTLED&#10;REJECTED&#10;REVERSED" style="rounded=0;whiteSpace=wrap;html=1;align=left;" vertex="1" parent="1"><mxGeometry x="660" y="180" width="180" height="160" as="geometry"/></mxCell>
+        <mxCell id="evt" value="&lt;b&gt;DomainEvent&lt;/b&gt;&#10;&lt;i&gt;Interface&lt;/i&gt;&#10;+aggregateId: UUID&#10;+occurredAt: Instant&#10;+type: String" style="rounded=0;whiteSpace=wrap;html=1;align=left;" vertex="1" parent="1"><mxGeometry x="40" y="380" width="240" height="120" as="geometry"/></mxCell>
+        <mxCell id="ev1" value="TransactionCreated" style="rounded=0;" vertex="1" parent="1"><mxGeometry x="320" y="380" width="180" height="40" as="geometry"/></mxCell>
+        <mxCell id="ev2" value="TransactionAuthorized" style="rounded=0;" vertex="1" parent="1"><mxGeometry x="320" y="430" width="180" height="40" as="geometry"/></mxCell>
+        <mxCell id="ev3" value="TransactionSettled" style="rounded=0;" vertex="1" parent="1"><mxGeometry x="320" y="480" width="180" height="40" as="geometry"/></mxCell>
+        <mxCell id="ev4" value="TransactionReversed" style="rounded=0;" vertex="1" parent="1"><mxGeometry x="320" y="530" width="180" height="40" as="geometry"/></mxCell>
+        <mxCell id="r1" style="endArrow=diamondThin;startArrow=none;" edge="1" parent="1" source="tx" target="money"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r2" style="endArrow=diamondThin;startArrow=none;" edge="1" parent="1" source="tx" target="acc"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r3" style="endArrow=open;" edge="1" parent="1" source="tx" target="ttype"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r4" style="endArrow=open;" edge="1" parent="1" source="tx" target="tst"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r5" style="endArrow=open;" edge="1" parent="1" source="tx" target="evt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r6" style="endArrow=block;endFill=0;dashed=1;" edge="1" parent="1" source="ev1" target="evt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r7" style="endArrow=block;endFill=0;dashed=1;" edge="1" parent="1" source="ev2" target="evt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r8" style="endArrow=block;endFill=0;dashed=1;" edge="1" parent="1" source="ev3" target="evt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r9" style="endArrow=block;endFill=0;dashed=1;" edge="1" parent="1" source="ev4" target="evt"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

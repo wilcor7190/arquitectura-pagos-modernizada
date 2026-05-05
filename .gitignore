@@ -1,0 +1,198 @@
+# ============================================================
+# Claude Code / agentes locales (no se publican)
+# ============================================================
+.claude/
+
+# ============================================================
+# Java / Maven
+# ============================================================
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+.mvn/wrapper/maven-wrapper.jar
+dependency-reduced-pom.xml
+
+# ============================================================
+# Gradle (por si alguien clona y prueba)
+# ============================================================
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# ============================================================
+# IDEs
+# ============================================================
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+.project
+.classpath
+.settings/
+.factorypath
+.springBeans
+.sts4-cache/
+.metadata/
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# ============================================================
+# Spring Boot
+# ============================================================
+HELP.md
+.flattened-pom.xml
+spring-boot-*.log
+spring-shell.log
+
+# ============================================================
+# Coverage / análisis estático
+# ============================================================
+*.exec
+.jacoco/
+jacoco.exec
+coverage/
+.scannerwork/
+sonar-project.properties.local
+.sonar/
+
+# ============================================================
+# Tests
+# ============================================================
+.testcontainers-*
+*.tcdb
+
+# ============================================================
+# Docker / runtime
+# ============================================================
+docker-compose.override.yml
+.docker/
+volumes/
+*.pid
+
+# ============================================================
+# Secretos / variables de entorno (NO commit)
+# ============================================================
+.env
+.env.local
+.env.*.local
+*.pem
+*.p12
+*.jks
+*.keystore
+*.truststore
+secrets/
+.secrets
+credentials*
+!credentials.example*
+*.kubeconfig
+.kube/config
+
+# ============================================================
+# Node / front-end (por si alguien agrega utilidades JS)
+# ============================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log
+.npm/
+.yarn/
+.pnp.*
+
+# ============================================================
+# Python (scripts auxiliares)
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env-py/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ============================================================
+# draw.io — no ignorar los .drawio (son entregable),
+# pero sí ignorar backups y archivos temporales.
+# ============================================================
+*.drawio.bkp
+*.drawio.dtmp
+~$*.drawio
+
+# ============================================================
+# Sistema operativo
+# ============================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============================================================
+# Logs / temporales
+# ============================================================
+*.log
+*.log.*
+logs/
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+*.bak
+*.orig
+
+# ============================================================
+# Terraform / IaC (si se materializa)
+# ============================================================
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+crash.log
+*.tfvars
+!example.tfvars
+
+# ============================================================
+# Reportes generados localmente (no sirven en repo)
+# ============================================================
+caso-practico/target/
+caso-practico/.mvn/wrapper/maven-wrapper.jar
+caso-practico/dependency-reduced-pom.xml
+
+# ============================================================
+# Permitir explícitamente archivos clave
+# ============================================================
+!.env.example
+!.gitkeep
