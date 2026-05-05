@@ -1,0 +1,1069 @@
+{
+  "info": {
+    "_postman_id": "a4f8c2e0-7b31-4d9a-9e51-0a1b2c3d4e5f",
+    "name": "Payments Service — Casos de Uso (POC)",
+    "description": "Colección Postman completa del microservicio de pagos. Cubre happy paths, validaciones (400), reglas de dominio (422), idempotencia (200/409), consultas (404), filtros y un flujo demo encadenado para sustentación.\n\n**Base URL por defecto:** `http://localhost:8080` (Docker Compose).\n\n**Importar también:** `payments-service.postman_environment.json` y selecciona el environment 'Local' antes de correr.\n\n**Correr toda la colección:** Postman → Run collection. O headless con Newman: ver `pruebas/newman/ejecutar.md`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080", "type": "string" },
+    { "key": "demoTxId", "value": "", "type": "string" },
+    { "key": "demoIdempKey", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "0. Salud y Documentacion",
+      "description": "Endpoints de operación y documentación expuestos por Spring Boot Actuator y springdoc.",
+      "item": [
+        {
+          "name": "Health check (UP)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/actuator/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('status = UP', () => pm.expect(pm.response.json().status).to.eql('UP'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Swagger UI (HTML)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/swagger-ui.html"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 o redirect 302', () => pm.expect(pm.response.code).to.be.oneOf([200, 302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "OpenAPI Spec (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/v3/api-docs"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const spec = pm.response.json();",
+                  "pm.test('OpenAPI 3.x', () => pm.expect(spec.openapi).to.match(/^3\\./));",
+                  "pm.test('Contains /v1/transactions path', () => pm.expect(spec.paths).to.have.property('/v1/transactions'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Prometheus metrics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/actuator/prometheus"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Contiene metrica jvm_memory_used_bytes', () => pm.expect(pm.response.text()).to.include('jvm_memory_used_bytes'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1. Crear transacciones — Happy Path (201)",
+      "description": "Casos de creación exitosa con distintas monedas y montos válidos. Cada request usa un Idempotency-Key fresco ({{$guid}}) para garantizar 201 Created.",
+      "item": [
+        {
+          "name": "POST COP típica (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 1500.50,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.test('Header Location presente', () => pm.response.to.have.header('Location'));",
+                  "pm.test('Header X-Transaction-Id presente', () => pm.response.to.have.header('X-Transaction-Id'));",
+                  "const json = pm.response.json();",
+                  "pm.test('id es UUID', () => pm.expect(json.id).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i));",
+                  "pm.test('status = CREATED', () => pm.expect(json.status).to.eql('CREATED'));",
+                  "pm.test('amount preservado', () => pm.expect(Number(json.amount)).to.eql(1500.50));",
+                  "pm.test('currency = COP', () => pm.expect(json.currency).to.eql('COP'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST USD pequena (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"US111122223333444455\",\n  \"destinationAccountId\": \"US999988887777666655\",\n  \"amount\": 0.01,\n  \"currency\": \"USD\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('amount = 0.01 (boundary minimo)', () => pm.expect(Number(pm.response.json().amount)).to.eql(0.01));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST EUR monto grande (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"DE112233445566778899\",\n  \"destinationAccountId\": \"DE998877665544332211\",\n  \"amount\": 999999999.99,\n  \"currency\": \"EUR\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('amount = 999999999.99 (boundary maximo)', () => pm.expect(Number(pm.response.json().amount)).to.eql(999999999.99));",
+                  "pm.test('currency = EUR', () => pm.expect(pm.response.json().currency).to.eql('EUR'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST con X-Correlation-Id explicito (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" },
+              { "key": "X-Correlation-Id", "value": "trace-postman-{{$timestamp}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 250.00,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Response devuelve X-Correlation-Id', () => pm.response.to.have.header('X-Correlation-Id'));",
+                  "pm.test('Correlation-Id es el enviado', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.match(/^trace-postman-/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST MXN regional (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"MX112233445566778899\",\n  \"destinationAccountId\": \"MX998877665544332211\",\n  \"amount\": 5000.00,\n  \"currency\": \"MXN\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('currency = MXN', () => pm.expect(pm.response.json().currency).to.eql('MXN'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Validaciones — Bad Request (400)",
+      "description": "Errores de Bean Validation (400). Verifica formato RFC 7807 Problem Details con application/problem+json y campo `errors` listando cada field.",
+      "item": [
+        {
+          "name": "Sin header Idempotency-Key (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 100.00,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Content-Type problem+json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/problem+json'));",
+                  "pm.test('detail menciona Idempotency-Key', () => pm.expect(pm.response.json().detail).to.include('Idempotency-Key'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "sourceAccountId muy corto (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO123\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 100.00,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "pm.test('errors[] contiene sourceAccountId', () => pm.expect(JSON.stringify(json.errors)).to.include('sourceAccountId'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "sourceAccountId con minusculas (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"co001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 100.00,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "destinationAccountId con menos digitos (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO0099887766\",\n  \"amount\": 100.00,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "amount = 0 (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 0,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Mensaje menciona greater than 0', () => pm.expect(JSON.stringify(pm.response.json())).to.match(/greater than 0|0\\.01/i));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "amount negativo (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": -100.00,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "amount > 999,999,999.99 (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 1000000000.00,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "amount con > 2 decimales (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 100.12345,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Mensaje menciona 2 decimal places', () => pm.expect(JSON.stringify(pm.response.json())).to.match(/decimal|2 fraction/i));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "currency no soportada — JPY (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 100.00,\n  \"currency\": \"JPY\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Mensaje lista monedas soportadas', () => pm.expect(JSON.stringify(pm.response.json())).to.match(/USD|EUR|COP/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Multiples errores en un mismo body (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"badformat\",\n  \"destinationAccountId\": \"\",\n  \"amount\": -50.00,\n  \"currency\": \"XXX\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "pm.test('errors[] tiene >= 3 entradas', () => pm.expect(json.errors.length).to.be.at.least(3));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Reglas de Dominio — Unprocessable (422)",
+      "description": "Reglas de negocio del dominio que no son validaciones de schema. Devuelven 422 Unprocessable Entity.",
+      "item": [
+        {
+          "name": "sourceAccount = destinationAccount (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO001122334455667788\",\n  \"amount\": 100.00,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 422 Unprocessable Entity', () => pm.response.to.have.status(422));",
+                  "pm.test('Content-Type problem+json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/problem+json'));",
+                  "pm.test('title = Domain Rule Violation', () => pm.expect(pm.response.json().title).to.eql('Domain Rule Violation'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Idempotencia",
+      "description": "Comportamiento del header Idempotency-Key:\n- Mismo key + mismo body → 200 OK (devuelve la transacción existente, NO crea duplicado).\n- Mismo key + body distinto → 409 Conflict.\n- Key nuevo → 201 Created.\n\nLos 3 requests usan la misma key fija para encadenar el comportamiento. Ejecutar en orden.",
+      "item": [
+        {
+          "name": "1) POST con key fija (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "idem-key-fixed-{{$timestamp}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 750.00,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Genera key fija y body fijo, los guarda en variables de coleccion para reusarlos en los siguientes 2 requests",
+                  "const fixedKey = 'idem-key-' + Date.now();",
+                  "pm.collectionVariables.set('demoIdempKey', fixedKey);",
+                  "pm.request.headers.upsert({key: 'Idempotency-Key', value: fixedKey});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('demoTxId', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2) Mismo key + mismo body (200 OK, no duplica)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{demoIdempKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 750.00,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK (idempotente)', () => pm.response.to.have.status(200));",
+                  "pm.test('id es el mismo de la primera vez', () => pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('demoTxId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3) Mismo key + body DIFERENTE (409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{demoIdempKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 9999.00,\n  \"currency\": \"USD\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409 Conflict', () => pm.response.to.have.status(409));",
+                  "pm.test('Content-Type problem+json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/problem+json'));",
+                  "pm.test('title = Idempotency Conflict', () => pm.expect(pm.response.json().title).to.eql('Idempotency Conflict'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Consultar por ID — GET /{id}",
+      "description": "Endpoint de lectura por UUID. Cubre 200, 404 y 400.",
+      "item": [
+        {
+          "name": "GET por ID valido (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/v1/transactions/{{demoTxId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('demoTxId')) {",
+                  "  pm.test.skip('demoTxId vacio — corre primero la carpeta 4 (Idempotencia)');",
+                  "  return;",
+                  "}",
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('id coincide con demoTxId', () => pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('demoTxId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET UUID inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/v1/transactions/00000000-0000-0000-0000-000000000000"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Content-Type problem+json', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/problem+json'));",
+                  "pm.test('title = Transaction Not Found', () => pm.expect(pm.response.json().title).to.eql('Transaction Not Found'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET con UUID mal formado (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/v1/transactions/not-a-valid-uuid"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Listar con filtros — GET /v1/transactions",
+      "description": "Listado paginado con filtros opcionales: `status`, `from`, `to`, `page`, `size` (1–100).",
+      "item": [
+        {
+          "name": "Listar default (page=0, size=20)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Tiene campo content[]', () => pm.expect(json).to.have.property('content'));",
+                  "pm.test('page = 0', () => pm.expect(json.page).to.eql(0));",
+                  "pm.test('size = 20', () => pm.expect(json.size).to.eql(20));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtrar por status=CREATED",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/transactions?status=CREATED",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "transactions"],
+              "query": [{ "key": "status", "value": "CREATED" }]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const items = pm.response.json().content;",
+                  "pm.test('Todos los items tienen status=CREATED', () => items.forEach(i => pm.expect(i.status).to.eql('CREATED')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtrar por rango de fechas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/transactions?from=2026-01-01&to=2026-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "transactions"],
+              "query": [
+                { "key": "from", "value": "2026-01-01" },
+                { "key": "to", "value": "2026-12-31" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pagina mas pequena (size=5)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/transactions?page=0&size=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "transactions"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "5" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('size en respuesta = 5', () => pm.expect(pm.response.json().size).to.eql(5));",
+                  "pm.test('content.length <= 5', () => pm.expect(pm.response.json().content.length).to.be.at.most(5));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "size > 100 (400 Bad Request)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/transactions?size=200",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "transactions"],
+              "query": [{ "key": "size", "value": "200" }]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 o 500 (size invalido)', () => pm.expect(pm.response.code).to.be.oneOf([400, 500]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtros combinados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/transactions?status=CREATED&from=2026-01-01&page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "transactions"],
+              "query": [
+                { "key": "status", "value": "CREATED" },
+                { "key": "from", "value": "2026-01-01" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Demo Flow — Sustentacion (encadenado)",
+      "description": "Secuencia ordenada que cuenta una historia end-to-end. Ejecutar en orden:\n\n1. Crea una transaccion (guarda txId + idempKey en variables).\n2. La consulta por ID.\n3. Reenvia mismo key/body — verifica idempotencia (200, mismo id).\n4. Reenvia mismo key con body distinto — verifica conflicto (409).\n5. Lista filtrando por CREATED — la transaccion creada aparece.\n\nIdeal para correr en vivo durante la sustentacion mostrando un caso de negocio completo.",
+      "item": [
+        {
+          "name": "Paso 1 — Crear transaccion (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{demoIdempKey}}" },
+              { "key": "X-Correlation-Id", "value": "demo-sustentacion-{{$timestamp}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 1500.50,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Genera y guarda un Idempotency-Key fresco para todo el flujo",
+                  "const k = 'demo-' + Date.now() + '-' + Math.floor(Math.random()*9999);",
+                  "pm.collectionVariables.set('demoIdempKey', k);",
+                  "console.log('[demo] Idempotency-Key generado:', k);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('demoTxId', json.id);",
+                  "console.log('[demo] Transaccion creada:', json.id);",
+                  "pm.test('status=CREATED', () => pm.expect(json.status).to.eql('CREATED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Paso 2 — Consultar la creada (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/v1/transactions/{{demoTxId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('id coincide', () => pm.expect(json.id).to.eql(pm.collectionVariables.get('demoTxId')));",
+                  "pm.test('amount = 1500.50', () => pm.expect(Number(json.amount)).to.eql(1500.50));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Paso 3 — Reintento idempotente (200, no duplica)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{demoIdempKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 1500.50,\n  \"currency\": \"COP\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK (idempotente)', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve el MISMO id (no creo duplicado)', () => pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('demoTxId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Paso 4 — Reintento conflictivo (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{demoIdempKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"sourceAccountId\": \"CO001122334455667788\",\n  \"destinationAccountId\": \"CO009988776655443322\",\n  \"amount\": 99999.99,\n  \"currency\": \"USD\"\n}"
+            },
+            "url": "{{baseUrl}}/v1/transactions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409 Conflict', () => pm.response.to.have.status(409));",
+                  "pm.test('title = Idempotency Conflict', () => pm.expect(pm.response.json().title).to.eql('Idempotency Conflict'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Paso 5 — Listar status=CREATED (200, contiene la creada)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/transactions?status=CREATED&size=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "transactions"],
+              "query": [
+                { "key": "status", "value": "CREATED" },
+                { "key": "size", "value": "50" }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const items = pm.response.json().content;",
+                  "const wantedId = pm.collectionVariables.get('demoTxId');",
+                  "pm.test('La transaccion creada aparece en el listado', () => pm.expect(items.some(i => i.id === wantedId)).to.be.true);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
